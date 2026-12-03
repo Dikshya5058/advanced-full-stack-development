@@ -1,5 +1,26 @@
-<nav class="navbar">
-    <a href="{{ url('/') }}" class="brand">Training Institute</a>
 
-    @include('partials.navbar')
+<nav class="navbar">
+    <a href="{{ url('/') }}" class="brand">
+        Training Institute
+    </a>
+
+    @guest
+        <a href="{{ route('register') }}">Register</a>
+        <a href="{{ route('login') }}">Login</a>
+    @endguest
+
+    @auth
+        <a href="{{ route('courses.index') }}">Courses</a>
+        <a href="{{ route('students.index') }}">Students</a>
+
+        <form action="{{ route('logout') }}"
+              method="POST"
+              style="display: inline;">
+            @csrf
+
+            <button type="submit" class="btn">
+                Log Out
+            </button>
+        </form>
+    @endauth
 </nav>
