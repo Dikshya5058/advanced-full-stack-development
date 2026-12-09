@@ -5,39 +5,48 @@
         Create Student
     </a>
 
-    <table>
-        <thead>
+    <section class="dashboard-list" data-record-list="{{ route('students.data') }}" aria-label="Students list">
+        <div class="form-group">
+            <label for="student-search">Search students</label>
+            <input type="search" maxlength="100" id="student-search" placeholder="Search by name, email or phone">
+        </div>
+
+        <p role="status" data-status></p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody></tbody>
+        </table>
+
+        <nav data-pagination aria-label="Student pagination">
+            <button type="button" data-previous disabled>Previous</button>
+            <span data-page>Page 1</span>
+            <button type="button" data-next disabled>Next</button>
+        </nav>
+
+        <template data-row>
             <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Actions</th>
+                <td data-field="id"></td>
+                <td data-field="name"></td>
+                <td data-field="email"></td>
+                <td data-field="phone"></td>
+                <td>
+                    <a href="{{ route('students.show', '__id__') }}">View</a>
+                    <a href="{{ route('students.edit', '__id__') }}">Edit</a>
+                    <x-delete-form :action="route('students.destroy', '__id__')" />
+                </td>
             </tr>
-        </thead>
+        </template>
+    </section>
 
-        <tbody>
-            @forelse($students as $student)
-                <tr>
-                    <td>{{ $student->id }}</td>
-                    <td>{{ $student->name }}</td>
-                    <td>{{ $student->email }}</td>
-                    <td>{{ $student->phone }}</td>
-                    <td>
-                        <a href="{{ route('students.show', $student) }}">View</a>
-
-                        <a href="{{ route('students.edit', $student) }}">Edit</a>
-
-                        <x-delete-form
-                            :action="route('students.destroy', $student)"
-                        />
-                    </td>
-                </tr>
-            @empty
-                <tr>
-                    <td colspan="5">No students found.</td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
+    <script src="{{ asset('js/dashboard-list.js') }}" defer></script>
 </x-layouts.app>

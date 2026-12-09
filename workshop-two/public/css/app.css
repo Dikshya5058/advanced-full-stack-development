@@ -118,3 +118,19 @@ td {
 .inline-form {
     display: inline;
 }
+.dashboard-list {
+    margin-top: 20px;
+}
+
+.dashboard-list input[type="search"] {
+    width: 100%;
+    max-width: 22rem;
+    padding: 8px;
+}
+
+.dashboard-list [data-pagination] {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+}
